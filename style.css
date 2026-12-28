@@ -37,8 +37,8 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .top a { color: var(--ink); font-weight: 600; text-decoration: none; padding: .5rem 0; }
 .top a:hover, .top a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
-.top .brand { display: flex; align-items: center; gap: .75rem; margin-right: auto; font-size: 1.4rem; font-weight: 800; text-decoration: none; }
-.brand img { border-radius: 23%; }
+.top .brand { margin-right: auto; padding: 0; }
+.brand img { width: 11.5rem; }
 .top :focus-visible { outline-color: var(--ink); }
 
 /* Home: the page runs from day to sunset to night, like the yard in the game. */
