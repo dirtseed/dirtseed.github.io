@@ -60,10 +60,14 @@ a:hover { text-decoration-thickness: 2px; }
 .day .soon { font-weight: 700; font-size: 1.125rem; }
 
 .meadow { background: linear-gradient(#a9d284, var(--grass) 9rem, var(--paper) 100%); padding: 4.5rem 0; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.5rem; }
-.pair > div { display: grid; grid-template-columns: 11rem 1fr; gap: 1.75rem; align-items: center; }
-.pair h3 { font-size: 1.5rem; margin-bottom: .3em; }
-.pair p { margin: 0; }
+.growing {
+  list-style: none; margin: 2.5rem 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem;
+}
+.growing li { text-align: center; line-height: 1.4; }
+.growing .watch { width: min(100%, 13rem); margin: 0 auto 1.25rem; padding: 5%; }
+.growing .watch::after { right: -.65rem; width: .4rem; }
+.growing strong { display: block; font-size: 1.35rem; }
 
 .styles {
   list-style: none; margin: 2rem 0 5rem; padding: 0;
@@ -90,8 +94,6 @@ a:hover { text-decoration-thickness: 2px; }
   width: .55rem; height: 17%; background: #57505e; border-radius: .1rem .4rem .4rem .1rem;
 }
 .watch img { width: 100%; border-radius: 20% / 17%; }
-.watch.small { width: 11rem; padding: .55rem; }
-.watch.small::after { right: -.65rem; width: .4rem; }
 
 /* Privacy, support and not-found pages */
 .text { width: min(44rem, 100% - 2.5rem); margin: auto; padding: 3.5rem 0 5rem; }
@@ -114,22 +116,18 @@ footer div {
 footer span { margin-right: auto; }
 footer a { color: #fff; }
 
-@media (max-width: 60rem) {
-  .pair { grid-template-columns: 1fr; }
-}
 @media (max-width: 44rem) {
   .split { grid-template-columns: 1fr; }
   .styles { grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; margin-bottom: 4rem; }
   .styles li:first-child { grid-column: 1 / -1; }
   .split .watch { grid-row: 2; }
+  .growing { grid-template-columns: 1fr 1fr; gap: 2rem 1.75rem; }
   .day { padding-top: 1rem; }
   .sunset { padding: 5rem 0 4rem; }
   .night { padding: 7rem 0 4rem; }
 }
 @media (max-width: 30rem) {
   .top .brand { width: 100%; }
-  .pair > div { grid-template-columns: 8.5rem 1fr; gap: 1.5rem; }
-  .watch.small { width: 8.5rem; }
 }
 
 /* Dirtseed's own pages use the colors of the logo opening. */
