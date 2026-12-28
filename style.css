@@ -43,7 +43,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Home: the page runs from day to sunset to night, like the yard in the game. */
 .band { position: relative; margin-top: -1px; } /* overlap hides hairline seams */
-.band > div { width: var(--wrap); margin: auto; }
+.band > div:not(.yard) { width: var(--wrap); margin: auto; }
 .split {
   display: grid; grid-template-columns: 1.15fr 1fr;
   gap: clamp(2rem, 6vw, 5rem); align-items: center;
@@ -58,6 +58,15 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .day p { font-size: 1.25rem; max-width: 34ch; }
 .day .soon { font-weight: 700; font-size: 1.125rem; }
+/* Things from the game's yard, standing on the hill behind the watch. */
+.yard { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.yard + .split { position: relative; }
+.yard img { position: absolute; max-width: none; }
+.yard .house { width: 9.5rem; left: calc(50% - 3.9rem); bottom: 7.6rem; }
+.yard .ball { width: 3.4rem; left: calc(50% + 5.2rem); bottom: 5.6rem; }
+.yard .tree { width: 10.5rem; left: calc(50% + 28.5rem); bottom: 7.4rem; }
+.yard .near { width: 5rem; left: calc(50% - 6.5rem); bottom: 5.4rem; }
+.yard .far { width: 5rem; left: calc(50% + 26.5rem); bottom: 4.6rem; }
 
 .meadow { background: linear-gradient(#a9d284, var(--grass) 9rem, var(--paper) 100%); padding: 4.5rem 0; }
 .growing {
@@ -116,6 +125,15 @@ footer div {
 footer span { margin-right: auto; }
 footer a { color: #fff; }
 
+@media (max-width: 71rem) {
+  /* No room beside the watch, so the yard sits below it. */
+  .day { padding-bottom: 14rem; background: radial-gradient(75% 15.5rem at 60% 100%, #a9d284 99%, transparent 100%), linear-gradient(#74c5f3, #d9edd3 80%); }
+  .yard .tree { width: 7.2rem; left: 4%; bottom: 1.8rem; }
+  .yard .house { width: 8rem; left: auto; right: 7%; bottom: 2rem; }
+  .yard .ball { width: 3rem; left: 47%; bottom: 1rem; }
+  .yard .near { left: calc(4% + 7rem); bottom: 3.4rem; }
+  .yard .far { left: auto; right: 1%; bottom: .6rem; }
+}
 @media (max-width: 44rem) {
   .split { grid-template-columns: 1fr; }
   .styles { grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; margin-bottom: 4rem; }
