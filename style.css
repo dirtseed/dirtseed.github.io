@@ -1,0 +1,157 @@
+/* Colors come from Dogagotchi's own palette and yard artwork. */
+:root {
+  --ink: #26112f;
+  --wisteria: #623884;
+  --blossom: #ffbdd3;
+  --spearmint: #72edb4;
+  --lemon: #fff59e;
+  --grass: #d9ea9c;
+  --paper: #fbfdf0;
+  --wrap: min(68rem, 100% - 2.5rem);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.6 ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; margin: 0 0 .6em; }
+h1 { font-size: clamp(2.3rem, 6vw, 4rem); font-weight: 800; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 800; letter-spacing: -.01em; }
+p { margin: 0 0 1em; max-width: 60ch; text-wrap: pretty; }
+a { color: var(--wisteria); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--wisteria); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 2; }
+
+/* Header */
+.top { background: #74c5f3; }
+.top nav {
+  width: var(--wrap); margin: auto; padding: 1rem 0;
+  display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; align-items: center;
+}
+.top a { color: var(--ink); font-weight: 600; text-decoration: none; padding: .5rem 0; }
+.top a:hover, .top a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+.top .brand { display: flex; align-items: center; gap: .75rem; margin-right: auto; font-size: 1.4rem; font-weight: 800; text-decoration: none; }
+.brand img { border-radius: 23%; }
+.top :focus-visible { outline-color: var(--ink); }
+
+/* Home: the page runs from day to sunset to night, like the yard in the game. */
+.band { position: relative; margin-top: -1px; } /* overlap hides hairline seams */
+.band > div { width: var(--wrap); margin: auto; }
+.split {
+  display: grid; grid-template-columns: 1.15fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem); align-items: center;
+}
+.split .watch { justify-self: center; }
+
+.day {
+  background:
+    radial-gradient(75% 11rem at 70% 100%, #a9d284 99%, transparent 100%),
+    linear-gradient(#74c5f3, #d9edd3 80%);
+  padding: 2rem 0 3.5rem;
+}
+.day p { font-size: 1.25rem; max-width: 34ch; }
+.day .soon { font-weight: 700; font-size: 1.125rem; }
+
+.meadow { background: linear-gradient(#a9d284, var(--grass) 9rem, var(--paper) 100%); padding: 4.5rem 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.5rem; }
+.pair > div { display: grid; grid-template-columns: 11rem 1fr; gap: 1.75rem; align-items: center; }
+.pair h3 { font-size: 1.5rem; margin-bottom: .3em; }
+.pair p { margin: 0; }
+
+.path { padding: 3rem 0 6rem; }
+
+.sunset { background: linear-gradient(var(--paper), #ffd9a8 18%, #f5a06a 55%, #a8609a); padding: 7rem 0 6rem; }
+.night { background: linear-gradient(#a8609a, #4b4379 9rem, #2b2a55 60%, #211b3d); color: #f3eefb; padding: 9rem 0 6rem; }
+.night a { color: var(--spearmint); }
+.night :focus-visible, footer :focus-visible { outline-color: var(--spearmint); }
+
+/* Watch */
+.watch {
+  position: relative; width: min(18rem, 72vw);
+  background: #000; padding: .85rem; border-radius: 26% / 22%;
+  box-shadow: 0 0 0 3px #57505e, 0 1.5rem 2.5rem -1rem #26112f80;
+}
+.watch::after {
+  content: ""; position: absolute; right: -.8rem; top: 25%;
+  width: .55rem; height: 17%; background: #57505e; border-radius: .1rem .4rem .4rem .1rem;
+}
+.watch img { width: 100%; border-radius: 20% / 17%; }
+.watch.small { width: 11rem; padding: .55rem; }
+.watch.small::after { right: -.65rem; width: .4rem; }
+
+/* Privacy, support and not-found pages */
+.text { width: min(44rem, 100% - 2.5rem); margin: auto; padding: 3.5rem 0 5rem; }
+.text h1 { font-size: clamp(2.1rem, 5vw, 3rem); }
+.text h2 { font-size: 1.5rem; margin-top: 2em; }
+.text h3 { font-size: 1.15rem; margin: 1.6em 0 .3em; }
+.text ul { padding-left: 1.25rem; max-width: 60ch; }
+.text li { margin-bottom: .5em; }
+.app { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem; font-weight: 600; }
+.app img { width: 3.5rem; border-radius: 23%; }
+.contact { background: var(--grass); border-radius: 1.25rem; padding: 1.5rem 1.75rem; margin: 2rem 0; }
+.contact p:last-child { margin: 0; }
+.contact .mail { font-size: 1.35rem; font-weight: 700; overflow-wrap: anywhere; }
+
+footer { background: #211b3d; color: #d8d0e6; font-size: 1rem; }
+footer div {
+  width: var(--wrap); margin: auto; padding: 2rem 0;
+  display: flex; flex-wrap: wrap; gap: .5rem 1.5rem;
+}
+footer span { margin-right: auto; }
+footer a { color: #fff; }
+
+@media (max-width: 60rem) {
+  .pair { grid-template-columns: 1fr; }
+}
+@media (max-width: 44rem) {
+  .split { grid-template-columns: 1fr; }
+  .split .watch { grid-row: 2; }
+  .day { padding-top: 1rem; }
+  .sunset { padding: 5rem 0 4rem; }
+  .night { padding: 7rem 0 4rem; }
+}
+@media (max-width: 30rem) {
+  .top .brand { width: 100%; }
+  .pair > div { grid-template-columns: 8.5rem 1fr; gap: 1.5rem; }
+  .watch.small { width: 8.5rem; }
+}
+
+/* Dirtseed's own pages use the colors of the logo opening. */
+.home, .studio { background: #212025; color: #fff1d3; font-family: system-ui, sans-serif; }
+.home a, .studio a { color: #d2ab4f; }
+.home :focus-visible, .studio :focus-visible { outline-color: #d2ab4f; }
+.home .skip:focus, .studio .skip:focus { color: #212025; }
+.studio .top { background: none; }
+.home footer, .studio footer { background: none; color: #bdb39c; }
+
+.home { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.home main { flex: 1; }
+.opening { position: relative; padding: clamp(2.5rem, 9vh, 6rem) 0 clamp(1.5rem, 5vh, 3rem); overflow: hidden; }
+.opening h1 { position: relative; margin: 0 auto; width: min(44rem, 100% - 2.5rem); }
+.logo { display: block; width: 100%; height: auto; }
+.waves {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask: linear-gradient(90deg, #000 8%, transparent 32% 68%, #000 92%);
+  mask: linear-gradient(90deg, #000 8%, transparent 32% 68%, #000 92%);
+}
+.waves path { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.games { width: min(36rem, 100% - 2.5rem); margin: 0 auto; padding-bottom: 3rem; }
+.lead { font-size: 1.5rem; font-weight: 600; margin-bottom: 1.25rem; }
+.home .game {
+  display: flex; gap: 1.25rem; align-items: center; margin-bottom: 1.75rem;
+  color: #fff1d3; text-decoration: none; background: #302e33; border-radius: 1.25rem; padding: 1.1rem 1.25rem;
+}
+.game:hover { background: #3b383d; }
+.game img { width: 5rem; border-radius: 23%; }
+.game strong { display: block; font-size: 1.35rem; line-height: 1.3; color: #d2ab4f; }
+
+@media (max-width: 44rem) {
+  .waves { opacity: .45; -webkit-mask: none; mask: none; }
+}
